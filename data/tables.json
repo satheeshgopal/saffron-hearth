@@ -1,0 +1,48 @@
+{
+  "seatingZones": [
+    {
+      "id": "indoor",
+      "name": "Main Dining Room",
+      "description": "Warm candlelit banquettes and linen-dressed walnut tables."
+    },
+    {
+      "id": "hearth_counter",
+      "name": "Wood-Fired Hearth Counter",
+      "description": "Front-row seats facing the live oak hearth and open kitchen."
+    },
+    {
+      "id": "patio",
+      "name": "Courtyard Patio",
+      "description": "Heated olive-tree garden patio under string lanterns."
+    },
+    {
+      "id": "private_alcove",
+      "name": "Saffron Alcove",
+      "description": "Semi-private vaulted dining table for groups of 5 to 8."
+    }
+  ],
+  "timeSlots": [
+    "17:00",
+    "17:30",
+    "18:00",
+    "18:30",
+    "19:00",
+    "19:30",
+    "20:00",
+    "20:30",
+    "21:00",
+    "21:30"
+  ],
+  "tables": [
+    { "id": "T-01", "zone": "hearth_counter", "minGuests": 1, "maxGuests": 2 },
+    { "id": "T-02", "zone": "hearth_counter", "minGuests": 1, "maxGuests": 2 },
+    { "id": "T-03", "zone": "indoor", "minGuests": 2, "maxGuests": 4 },
+    { "id": "T-04", "zone": "indoor", "minGuests": 2, "maxGuests": 4 },
+    { "id": "T-05", "zone": "indoor", "minGuests": 2, "maxGuests": 4 },
+    { "id": "T-06", "zone": "patio", "minGuests": 2, "maxGuests": 4 },
+    { "id": "T-07", "zone": "patio", "minGuests": 2, "maxGuests": 4 },
+    { "id": "T-08", "zone": "indoor", "minGuests": 4, "maxGuests": 6 },
+    { "id": "T-09", "zone": "patio", "minGuests": 4, "maxGuests": 6 },
+    { "id": "T-12", "zone": "private_alcove", "minGuests": 5, "maxGuests": 8 }
+  ]
+}

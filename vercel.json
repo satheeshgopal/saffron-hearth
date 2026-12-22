@@ -1,0 +1,11 @@
+{
+  "headers": [
+    {
+      "source": "/(agent-manifest\\.json|saffron_hearth\\.network\\.json|links\\.json|agent-mcp\\.json|\\.well-known/.*|data/.*|bridge/agent-manifest\\.json)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET, HEAD, OPTIONS" }
+      ]
+    }
+  ]
+}

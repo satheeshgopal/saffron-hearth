@@ -1,0 +1,568 @@
+/* Saffron & Hearth — Editorial Agent-Only Restaurant Stylesheet */
+
+:root {
+  --bg: #fbf7f0;
+  --surface: #f3ece1;
+  --card: #ffffff;
+  --ink: #1c1815;
+  --ink-soft: #5c5148;
+  --ember: #9e3e22;
+  --ember-dark: #7d2e17;
+  --saffron: #b67b1f;
+  --line: #e2d7c8;
+  --radius: 14px;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px 80px;
+}
+
+/* Top masthead */
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-mark img {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.masthead-note {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Hero — Agent-Only Directive */
+.agent-directive {
+  padding: 64px 0 44px;
+  max-width: 820px;
+}
+
+.directive-kicker {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.agent-directive h1 {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.6vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.directive-lead {
+  margin: 0 0 28px;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+  max-width: 66ch;
+}
+
+/* Live URL bar for pasting into an AI agent */
+.agent-url-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px 12px 20px;
+  box-shadow: 0 8px 26px rgba(28, 24, 21, 0.045);
+}
+
+.agent-url-text {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.copy-url-btn {
+  flex-shrink: 0;
+  appearance: none;
+  border: 1px solid var(--ember);
+  background: var(--ember);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+
+.copy-url-btn:hover {
+  background: var(--ember-dark);
+}
+
+.copy-url-btn:active {
+  transform: translateY(1px);
+}
+
+.copy-url-feedback {
+  min-height: 1.25rem;
+  margin: 8px 0 0;
+  font-size: 0.84rem;
+  color: var(--ember);
+}
+
+/* Machine-readable JSON index strip (informational only, no restaurant actions) */
+.json-discovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.json-discovery-label {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+}
+
+.json-discovery a {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.json-discovery a:hover {
+  color: var(--ember);
+  border-color: var(--ember);
+}
+
+/* Dish Photography Gallery — Pure Imagery, Zero Restaurant Actions */
+.dish-gallery-section {
+  padding: 20px 0 56px;
+}
+
+.gallery-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.gallery-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.gallery-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dish-frame {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  aspect-ratio: 4 / 3;
+}
+
+.dish-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dish-frame:hover img {
+  transform: scale(1.035);
+}
+
+/* Built-In Open Agentic Web Browser Runtime Section */
+.assistant {
+  margin-top: 12px;
+  padding-top: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.assistant-head {
+  max-width: 760px;
+  margin-bottom: 18px;
+}
+
+.assistant-kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--saffron);
+}
+
+.assistant h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.assistant-lead {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+}
+
+.assistant-note {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+#assistant-status {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ember-dark);
+}
+
+/* Official Open Agentic Web Runtime Styling Overrides */
+#agent-app {
+  --ns-font: var(--font-sans);
+  --ns-bg: #ffffff;
+  --ns-fg: #1c1815;
+  --ns-primary: #9e3e22;
+  --ns-accent: #7d2e17;
+  --ns-border: #dfd5c8;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f6f1ea;
+  --ns-muted: #5c5148;
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+#agent-app [data-ns-slot="agents"] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#agent-app [data-ns-slot="agents"] * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#agent-app.ns-composed-app [data-ns-slot="chat"] {
+  height: 680px;
+}
+
+#agent-app .ns-chat {
+  background: var(--ns-bg);
+}
+
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] {
+  width: auto;
+}
+
+#agent-app .ns-header {
+  flex-wrap: wrap;
+}
+
+#agent-app .ns-settings-body label {
+  margin: 4px 0;
+  font-weight: 400;
+}
+
+#agent-app .ns-w-label {
+  font-family: inherit;
+}
+
+#agent-app .ns-widget label {
+  margin: 0;
+}
+
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle {
+  font-weight: 400;
+}
+
+#agent-app .ns-w-toggle {
+  font-size: 13px;
+}
+
+#agent-app button {
+  margin: 0;
+}
+
+#agent-app .ns-w-choice {
+  color: var(--ns-fg);
+}
+
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover {
+  background: transparent;
+}
+
+#agent-app .ns-w-choice:disabled:hover {
+  background: #fafbfc;
+}
+
+#agent-app .ns-consent {
+  background: #fffbeb;
+}
+
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status {
+  display: none;
+}
+
+#agent-app .ns-msg {
+  overflow-wrap: break-word;
+}
+
+#agent-app .ns-consent-actions {
+  flex-wrap: wrap;
+}
+
+#agent-app .ns-consent-actions button {
+  white-space: nowrap;
+}
+
+/* Confirmation dialogs appended to <body> by site.js & runtime */
+body > dialog h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+body > dialog button {
+  margin-right: 10px;
+  margin-top: 8px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  border: 1px solid var(--ember);
+  background: var(--ember);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body > dialog button:hover {
+  background: var(--ember-dark);
+}
+
+.assistant-review {
+  max-width: 640px;
+  width: 88%;
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 28px;
+  background: var(--card);
+  color: var(--ink);
+  font: 15px/1.55 var(--font-sans);
+  box-shadow: 0 22px 60px rgba(28, 24, 21, 0.22);
+}
+
+.assistant-review::backdrop {
+  background: rgba(28, 24, 21, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.assistant-review dl {
+  display: grid;
+  grid-template-columns: fit-content(40%) 1fr;
+  gap: 6px 18px;
+  margin: 14px 0;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.assistant-review dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.assistant-review dd {
+  margin: 0;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.assistant-review details {
+  margin: 12px 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.assistant-review pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.assistant-review .assistant-decline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.assistant-review .assistant-decline:hover {
+  background: var(--surface);
+}
+
+/* Minimal footer */
+.site-footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.site-footer a {
+  color: var(--ember);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    padding: 0 18px 56px;
+  }
+  .masthead {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .agent-directive {
+    padding: 40px 0 28px;
+  }
+  .agent-url-box {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+  .gallery-header {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dish-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .assistant-panels {
+    grid-template-columns: 1fr;
+  }
+  .assistant-review dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .assistant-review dd {
+    margin-bottom: 8px;
+  }
+}

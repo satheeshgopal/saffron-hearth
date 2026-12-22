@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "saffron_hearth",
+      "front_man": "maitre_d",
+      "aliases": [
+        "saffron_hearth",
+        "maitre_d"
+      ],
+      "url": "saffron_hearth"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

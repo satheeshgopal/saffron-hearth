@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "saffron_hearth",
+  "front_man": "maitre_d",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host. Browser agents may use WebMCP (navigator.modelContext) or the action bridge."
+}

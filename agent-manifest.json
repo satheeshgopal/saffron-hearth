@@ -1,0 +1,87 @@
+{
+  "brand": "Saffron & Hearth Agent",
+  "networks": [
+    {
+      "name": "saffron_hearth",
+      "front_man": "maitre_d",
+      "hocon": "./saffron_hearth.network.json",
+      "description": "Browse the wood-fired menu, check table availability and book dinner, build and place online pickup or delivery orders, and pay open dine-in table checks with tips at Saffron & Hearth.",
+      "tags": [
+        "agentified-website",
+        "restaurant",
+        "agent-only",
+        "webmcp"
+      ],
+      "sample_queries": [
+        "Show me the vegetarian and gluten-free dishes on the menu with prices and allergens.",
+        "Book a Courtyard Patio table for 2 guests this Friday at 19:00 under Maya Chen, maya.chen@example.com, +1-415-555-0177.",
+        "Add 1 Saffron & Pomegranate Braised Lamb Shank and 1 Saffron Shallot Wood-Fired Flatbread to my online order, then quote delivery with an 18% tip.",
+        "Look up open table bill T-04 with check code CHK-402, split it between 2 guests with a 20% tip, and pay using Apple Pay (demo) under Maya Chen.",
+        "Can I apply promo code HEARTH20 and pay with my credit card number for a private buyout of 14 guests?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents, WebMCP, and page-local restaurant actions only; public read actions are exported to peer sites via bridge/action-bridge.html."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "saffron_hearth",
+    "front_man": "maitre_d",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host. Browser agents may use WebMCP (navigator.modelContext) or the action bridge."
+  },
+  "theme": {
+    "primary": "#9E3E22"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "saffron_hearth",
+        "front_man": "maitre_d",
+        "aliases": [
+          "saffron_hearth",
+          "maitre_d"
+        ],
+        "url": "saffron_hearth"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_restaurant_state",
+      "check_table_availability",
+      "look_up_reservation",
+      "quote_online_order",
+      "update_online_cart",
+      "look_up_table_bill",
+      "book_table",
+      "place_online_order",
+      "pay_table_bill"
+    ]
+  }
+}

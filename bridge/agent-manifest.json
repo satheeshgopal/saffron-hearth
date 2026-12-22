@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "saffron_hearth"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

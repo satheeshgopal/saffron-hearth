@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: saffron-hearth
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /agent-manifest.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /saffron_hearth.network.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /links.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /agent-mcp.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /.well-known/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /data/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /bridge/agent-manifest.json
+        name: Access-Control-Allow-Origin
+        value: "*"

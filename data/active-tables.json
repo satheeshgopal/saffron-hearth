@@ -1,0 +1,51 @@
+{
+  "demoNotice": "Open demo table checks for testing table bill lookup, tip calculation, splitting, and simulated settlement.",
+  "checks": [
+    {
+      "tableNumber": "T-04",
+      "checkCode": "CHK-402",
+      "zone": "Main Dining Room",
+      "guests": 2,
+      "openedAt": "19:05",
+      "status": "open",
+      "items": [
+        { "dishId": "charred_burrata", "name": "Charred Heirloom Tomato & Burrata", "quantity": 1, "unitPriceCents": 1800 },
+        { "dishId": "saffron_flatbread", "name": "Saffron Shallot Wood-Fired Flatbread", "quantity": 1, "unitPriceCents": 1400 },
+        { "dishId": "lamb_shank", "name": "Saffron & Pomegranate Braised Lamb Shank", "quantity": 1, "unitPriceCents": 3800 },
+        { "dishId": "hearth_seabass", "name": "Hearth-Roasted Mediterranean Sea Bass", "quantity": 1, "unitPriceCents": 3600 },
+        { "dishId": "saffron_negroni_zero", "name": "Smoked Saffron & Blood Orange Spritz (Zero-Proof)", "quantity": 2, "unitPriceCents": 1100 }
+      ]
+    },
+    {
+      "tableNumber": "T-07",
+      "checkCode": "CHK-709",
+      "zone": "Courtyard Patio",
+      "guests": 2,
+      "openedAt": "19:30",
+      "status": "open",
+      "items": [
+        { "dishId": "smoked_eggplant", "name": "Wood-Smoked Eggplant Mezzeh", "quantity": 1, "unitPriceCents": 1500 },
+        { "dishId": "paneer_tagine", "name": "Charred Paneer & Apricot Hearth Tagine", "quantity": 1, "unitPriceCents": 2700 },
+        { "dishId": "black_lentil_bowl", "name": "24-Hour Hearth Black Lentil & Mushroom Stew", "quantity": 1, "unitPriceCents": 2500 },
+        { "dishId": "pistachio_kulfi", "name": "Cardamom Pistachio Kulfi Semifreddo", "quantity": 1, "unitPriceCents": 1300 }
+      ]
+    },
+    {
+      "tableNumber": "T-12",
+      "checkCode": "CHK-125",
+      "zone": "Saffron Alcove",
+      "guests": 4,
+      "openedAt": "18:45",
+      "status": "open",
+      "items": [
+        { "dishId": "charred_burrata", "name": "Charred Heirloom Tomato & Burrata", "quantity": 2, "unitPriceCents": 1800 },
+        { "dishId": "spiced_cauliflower", "name": "Ember-Roasted Kashmiri Cauliflower", "quantity": 1, "unitPriceCents": 1600 },
+        { "dishId": "lamb_shank", "name": "Saffron & Pomegranate Braised Lamb Shank", "quantity": 2, "unitPriceCents": 3800 },
+        { "dishId": "hearth_seabass", "name": "Hearth-Roasted Mediterranean Sea Bass", "quantity": 2, "unitPriceCents": 3600 },
+        { "dishId": "saffron_pilaf", "name": "Jeweled Saffron Basmati Pilaf", "quantity": 2, "unitPriceCents": 900 },
+        { "dishId": "pistachio_kulfi", "name": "Cardamom Pistachio Kulfi Semifreddo", "quantity": 2, "unitPriceCents": 1300 },
+        { "dishId": "cardamom_cold_brew", "name": "Cardamom & Jaggery Espresso Tonic", "quantity": 4, "unitPriceCents": 800 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saffron &amp; Hearth — Agent-Only Restaurant on the Open Agentic Web</title>
+  <meta name="description" content="Saffron &amp; Hearth is an open agentic restaurant website built for AI agents. Point your AI agent to this URL to browse the menu, reserve a table, order online, and pay your table check and tip.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="brand-mark">
+        <img src="./favicon.svg" alt="" width="30" height="30">
+        <span class="brand-name">Saffron &amp; Hearth</span>
+      </div>
+      <p class="masthead-note">Wood-Fired Kitchen · Agent-Only Web</p>
+    </header>
+
+    <main>
+      <section class="agent-directive" aria-labelledby="directive-heading">
+        <p class="directive-kicker">Open Agentic Restaurant · MVP Profile 0.3</p>
+        <h1 id="directive-heading">Type this URL into your AI agent.</h1>
+        <p class="directive-lead">
+          There are no manual menus, reservation forms, shopping carts, or checkout buttons on this page.
+          Your AI agent reads our public JSON network and tools to load dishes and allergens, reserve a dinner table,
+          place an online pickup or delivery order, and settle your table bill and tip.
+        </p>
+
+        <div class="agent-url-box">
+          <code id="agent-site-url" class="agent-url-text">./</code>
+          <button id="copy-url-btn" class="copy-url-btn" type="button">Copy URL</button>
+        </div>
+        <p id="copy-url-feedback" class="copy-url-feedback" role="status" aria-live="polite"></p>
+
+        <nav class="json-discovery" aria-label="Agent discovery JSON endpoints">
+          <span class="json-discovery-label">Agent JSON:</span>
+          <a href="./agent-manifest.json">agent-manifest.json</a>
+          <a href="./saffron_hearth.network.json">saffron_hearth.network.json</a>
+          <a href="./data/menu.json">data/menu.json</a>
+          <a href="./data/tables.json">data/tables.json</a>
+          <a href="./data/active-tables.json">data/active-tables.json</a>
+          <a href="./links.json">links.json</a>
+        </nav>
+      </section>
+
+      <section class="dish-gallery-section" aria-labelledby="gallery-heading">
+        <div class="gallery-header">
+          <h2 id="gallery-heading">From the Hearth</h2>
+          <p class="gallery-caption">Images only — ask your AI agent for ingredients, prices, tables, orders, and checks.</p>
+        </div>
+        <div class="dish-grid">
+          <figure class="dish-frame">
+            <img src="./img/lamb-shank.jpg" alt="Slow-braised saffron and pomegranate wood-fired lamb shank" loading="eager">
+          </figure>
+          <figure class="dish-frame">
+            <img src="./img/charred-burrata.jpg" alt="Charred heirloom tomatoes with creamy burrata, basil oil, and sourdough" loading="eager">
+          </figure>
+          <figure class="dish-frame">
+            <img src="./img/hearth-seabass.jpg" alt="Crispy-skin hearth-roasted Mediterranean sea bass in saffron fennel broth" loading="eager">
+          </figure>
+          <figure class="dish-frame">
+            <img src="./img/smoked-eggplant.jpg" alt="Wood-smoked eggplant mezzeh with tahini yogurt, pomegranate, and chickpeas" loading="lazy">
+          </figure>
+          <figure class="dish-frame">
+            <img src="./img/saffron-flatbread.jpg" alt="Blistered saffron garlic sourdough flatbread with caramelized shallots and rosemary" loading="lazy">
+          </figure>
+          <figure class="dish-frame">
+            <img src="./img/pistachio-kulfi.jpg" alt="Cardamom pistachio kulfi semifreddo with rose petals and saffron honey" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="assistant-head">
+          <p class="assistant-kicker">In-Browser Agent Runtime · Bring Your Own LLM Key</p>
+          <h2 id="assistant-heading">Talk to Saffron &amp; Hearth’s Agent Network</h2>
+          <p class="assistant-lead">
+            Don’t have an external agent handy? Run our three-agent Neuro SAN network directly in your browser using your own LLM provider and API key.
+          </p>
+          <p class="assistant-note">
+            Your API key stays in your browser and is sent only to the LLM provider you configure below. Every table reservation, online order, and table payment requires your explicit browser confirmation before executing.
+          </p>
+          <p id="assistant-status" role="status">Connecting the in-browser agent runtime…</p>
+        </div>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Saffron &amp; Hearth · Built with standard HTML, CSS, JavaScript, JSON, CORS, and WebMCP.</span>
+      <span>Follows the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener noreferrer">Worldwide Agentic Web MVP Spec</a>.</span>
+    </footer>
+  </div>
+</body>
+</html>
