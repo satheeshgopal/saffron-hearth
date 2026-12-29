@@ -57,12 +57,17 @@ export async function runAgentLangChain(ctx, agentName, userText, parentSpan, ch
     }
     const keySource = ctx.apiKey ? "local BYOK (not shown)" : "none";
 
+    const isGeminiHost = hostOf(ctx.routerBaseUrl) === "generativelanguage.googleapis.com";
     const llm = new ChatOpenAI({
       model,
       apiKey: ctx.apiKey || "none",
       streaming: true,
       temperature: 0,
-      configuration: { baseURL: ctx.routerBaseUrl, dangerouslyAllowBrowser: true },
+      configuration: {
+        baseURL: ctx.routerBaseUrl,
+        dangerouslyAllowBrowser: true,
+        ...(isGeminiHost && ctx.apiKey ? { defaultHeaders: { "x-goog-api-key": ctx.apiKey } } : {}),
+      },
     });
     const chat = lcTools.length ? llm.bindTools(lcTools) : llm;
 

@@ -30,6 +30,7 @@ import { OtariConnect } from "./otari-connect.js";
 import { InUseLine } from "./in-use-line.js";
 import { EnterKey } from "./enter-key.js";
 import { isPublisherFundedRouter } from "./engine.js";
+import { authHeadersForRouter } from "./llm.js";
 import { trustedHtml } from "./trusted-types.js";
 
 export const AI_MODEL_SETTINGS_LABEL = "AI model settings";
@@ -1275,12 +1276,13 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     try {
       const response = await fetch(`${router.replace(/\/$/, "")}/models`, {
         cache: "no-store",
-        headers: key ? { Authorization: `Bearer ${key}` } : {},
+        headers: authHeadersForRouter(router, key),
       });
       if (!response.ok) return null;
       const body = await response.json();
-      const models = (Array.isArray(body?.data) ? body.data : [])
-        .map((item) => normalizeModelName(item?.id))
+      const rawList = Array.isArray(body?.data) ? body.data : Array.isArray(body?.models) ? body.models : [];
+      const models = rawList
+        .map((item) => normalizeModelName(item?.id || item?.name))
         .filter(Boolean);
       modelOptionsEl.replaceChildren();
       for (const id of models) {

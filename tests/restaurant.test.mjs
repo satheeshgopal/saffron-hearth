@@ -15,6 +15,7 @@ import { ActionRegistry } from "../runtime/actions.js";
 import { AgentNetwork } from "../runtime/kernel.js";
 import { runAgent } from "../runtime/runner.js";
 
+import { authHeadersForRouter } from "../runtime/llm.js";
 import { TraceBus } from "../runtime/trace.js";
 
 const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -476,3 +477,23 @@ test("scripted model runs maitre_d via runtime/runner.js, calls website_get_rest
     );
   }
 });
+
+test("authHeadersForRouter sends x-goog-api-key for Google Gemini endpoints", () => {
+  assert.deepEqual(
+    authHeadersForRouter("https://generativelanguage.googleapis.com/v1beta", "AQ.test-key"),
+    { "x-goog-api-key": "AQ.test-key" },
+  );
+  assert.deepEqual(
+    authHeadersForRouter("https://generativelanguage.googleapis.com/v1beta/openai", "AIzaTestKey"),
+    { "x-goog-api-key": "AIzaTestKey", Authorization: "Bearer AIzaTestKey" },
+  );
+  assert.deepEqual(
+    authHeadersForRouter("https://api.otari.ai/api/v1", "otk_test"),
+    { Authorization: "Bearer otk_test" },
+  );
+  assert.deepEqual(
+    authHeadersForRouter("https://generativelanguage.googleapis.com/v1beta/openai", ""),
+    {},
+  );
+});
+

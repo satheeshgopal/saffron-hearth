@@ -9,6 +9,20 @@ function hostOf(url) {
   try { return new URL(url).host; } catch { return url || "?"; }
 }
 
+// Build provider auth headers. Google Gemini endpoints receive x-goog-api-key;
+// Google's OpenAI-compatible /openai path also requires Authorization: Bearer.
+export function authHeadersForRouter(baseUrl, apiKey) {
+  if (!apiKey) return {};
+  if (hostOf(baseUrl) === "generativelanguage.googleapis.com") {
+    let isOpenAiCompat = false;
+    try { isOpenAiCompat = new URL(baseUrl).pathname.includes("/openai"); } catch {}
+    return isOpenAiCompat
+      ? { "x-goog-api-key": apiKey, Authorization: `Bearer ${apiKey}` }
+      : { "x-goog-api-key": apiKey };
+  }
+  return { Authorization: `Bearer ${apiKey}` };
+}
+
 export function isMockResponse(configuredMock, routeKind, model) {
   return !!configuredMock || routeKind === "mock" || /neuro-san-mock/.test(model || "");
 }
@@ -119,7 +133,7 @@ export class LlmClient {
       }
       const headers = {
         "Content-Type": "application/json",
-        ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}),
+        ...authHeadersForRouter(this.baseUrl, this.apiKey),
       };
       if (hostOf(this.baseUrl) === "api.anthropic.com") {
         headers["anthropic-dangerous-direct-browser-access"] = "true";
